@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Student Exam Portal</title>
+<style>
+:root{--navy:#0b1f4b;--navy2:#13306e;--teal:#0fa3a3;--teal2:#0b8484;--tint:#e8f6f6;--bg:#f3f8f9;--card:#fff;--text:#0b1f4b;--muted:#51648a;--line:#cfe3e6;--err:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#071530;--card:#0e2552;--text:#eaf6f6;--muted:#a3b8d9;--line:#1f3d78;--tint:#0f3a4f;--err:#ff8a80}}
+:root[data-theme="dark"]{--bg:#071530;--card:#0e2552;--text:#eaf6f6;--muted:#a3b8d9;--line:#1f3d78;--tint:#0f3a4f;--err:#ff8a80}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;line-height:1.5}
+header{background:linear-gradient(100deg,var(--navy),var(--navy2) 60%,var(--teal2));color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem;font-weight:650}
+header p{margin:2px 0 0;font-size:.85rem;opacity:.85}
+main{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+h2{margin:0 0 4px;font-size:1.3rem}
+.sub{color:var(--muted);margin:0 0 18px;font-size:.92rem}
+label{display:block;font-weight:600;font-size:.88rem;margin:14px 0 5px}
+input,select{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--text)}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--teal);outline-offset:1px}
+.err{color:var(--err);font-size:.8rem;min-height:1em;margin-top:3px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:12px 20px;font-weight:600}
+.primary{background:var(--teal);color:#04222a}
+.primary:hover{background:#13bcbc}
+.ghost{background:transparent;border:1.5px solid var(--teal);color:var(--text)}
+.primary:disabled,.ghost:disabled{opacity:.45;cursor:not-allowed}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.bar{height:8px;background:var(--tint);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;background:var(--teal);width:0;transition:width .25s}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted)}
+.q{font-size:1.1rem;font-weight:600;margin:0 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--card);color:var(--text);border:1.5px solid var(--line);margin-bottom:9px;font-weight:500}
+.opt:hover{border-color:var(--teal)}
+.opt.sel{background:var(--tint);border-color:var(--teal);box-shadow:inset 4px 0 0 var(--teal)}
+.opt b{min-width:1.4em;color:var(--teal2)}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.dots span{width:26px;height:26px;border-radius:6px;border:1.5px solid var(--line);font-size:.72rem;display:grid;place-items:center;cursor:pointer;color:var(--muted)}
+.dots .done{background:var(--teal);border-color:var(--teal);color:#04222a}
+.dots .cur{border-color:var(--navy);box-shadow:0 0 0 2px var(--teal)}
+.hide{display:none}
+.done-icon{width:64px;height:64px;border-radius:50%;background:var(--teal);display:grid;place-items:center;font-size:2rem;color:#04222a;margin:0 0 14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:18px 0 0;font-size:.92rem}
+dt{color:var(--muted)}dd{margin:0;font-weight:600;word-break:break-word}
+.tw{overflow-x:auto;margin-top:14px}table{border-collapse:collapse;width:100%;font-size:.86rem;min-width:640px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}th{background:var(--tint);position:sticky;top:0}.stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.stats div{background:var(--tint);border-radius:8px;padding:10px 14px;font-size:.85rem;color:var(--muted)}.stats b{display:block;font-size:1.3rem;color:var(--text)}.inline{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}.inline input{width:110px}
+</style>
+</head>
+<body>
+<header><h1>Student Exam Portal</h1><p>General aptitude test · questions selected at random</p></header>
+<main>
+<section id="reg" class="card">
+<h2>Student registration</h2>
+<p class="sub">Fill in your details to begin. Your questions are drawn at random from the exam bank, so each student gets a different set.</p>
+<label for="name">Full name</label><input id="name" autocomplete="name"><div class="err" id="e-name"></div>
+<label for="email">Email ID</label><input id="email" type="email" autocomplete="email"><div class="err" id="e-email"></div>
+<label for="college">College</label><input id="college"><div class="err" id="e-college"></div>
+<div class="row">
+<div><label for="dept">Department</label><input id="dept" placeholder="e.g. Computer Science"><div class="err" id="e-dept"></div></div>
+<div><label for="year">Year</label><select id="year"><option value="">Select</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option></select><div class="err" id="e-year"></div></div>
+</div>
+<label for="income">Father's annual income (₹)</label><input id="income" type="number" min="0" inputmode="numeric"><div class="err" id="e-income"></div>
+<div class="actions"><span></span><button class="primary" id="start">Start exam</button></div>
+</section>
+
+<section id="exam" class="card hide">
+<div class="meta"><span id="who"></span><span id="count"></span></div>
+<div class="bar"><i id="fill"></i></div>
+<p class="q" id="qtext"></p>
+<div id="opts"></div>
+<div class="dots" id="dots"></div>
+<div class="actions"><button class="ghost" id="prev">Previous</button><button class="primary" id="next">Next</button></div>
+<div class="err" id="e-exam" style="text-align:right"></div>
+</section>
+
+<section id="end" class="card hide">
+<div class="done-icon">✓</div>
+<h2>Exam completed</h2>
+<p class="sub">Thank you, <span id="endname"></span>. You have completed the exam.</p>
+<p class="sub" id="saved"></p>
+<dl id="summary"></dl>
+</section>
+<section id="admin" class="card hide">
+<h2>Admin dashboard</h2>
+<p class="sub" id="adminMsg">Loading…</p>
+<div id="adminBody" class="hide">
+<div class="inline"><div><label for="qcount">Questions per student (1–30)</label><input id="qcount" type="number" min="1" max="30"></div><button class="primary" id="saveCount">Save</button><button class="ghost" id="csv">Export CSV</button></div>
+<div class="stats" id="stats"></div>
+<div class="tw"><table><thead><tr><th>Name</th><th>Email</th><th>College</th><th>Dept / year</th><th>Income (₹)</th><th>Score</th><th>Submitted</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+</section>
+</main>
+
+<script>
+var BANK=[
+["What is the next number: 2, 6, 12, 20, 30, ?",["36","40","42","48"],2],
+["A train 120 m long passes a pole in 6 s. Its speed is:",["20 m/s","18 m/s","24 m/s","12 m/s"],0],
+["15% of 240 equals:",["32","36","40","24"],1],
+["Which is the odd one out?",["Triangle","Square","Cube","Circle"],2],
+["If CAT = 24 and DOG = 26 using letter positions (C+A+T), what is BAT?",["23","22","21","25"],0],
+["The average of 10, 20, 30, 40 is:",["20","25","30","35"],1],
+["Synonym of 'Abundant':",["Scarce","Plentiful","Tiny","Rare"],1],
+["Antonym of 'Ancient':",["Old","Modern","Historic","Aged"],1],
+["Capital of India:",["Mumbai","Kolkata","New Delhi","Chennai"],2],
+["Which gas do plants absorb for photosynthesis?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2],
+["Simple interest on ₹1000 at 10% per year for 2 years:",["₹100","₹200","₹150","₹250"],1],
+["Square root of 169:",["11","12","13","14"],2],
+["A shopkeeper buys at ₹80 and sells at ₹100. Profit %:",["20%","25%","15%","30%"],1],
+["Which is a binary number?",["1021","1101","1201","2101"],1],
+["HTML stands for:",["HyperText Markup Language","High Text Machine Language","HyperTool Multi Language","Home Text Markup Language"],0],
+["Which device is an input device?",["Monitor","Printer","Keyboard","Speaker"],2],
+["Fill in: She ___ to school every day.",["go","goes","going","gone"],1],
+["Choose the correct spelling:",["Recieve","Receive","Receeve","Recive"],1],
+["If x + 5 = 12, then x =",["5","6","7","8"],2],
+["Number of days in a leap year:",["364","365","366","367"],2],
+["The largest planet in our solar system:",["Earth","Saturn","Jupiter","Mars"],2],
+["Who wrote the Indian national anthem?",["Bankim Chandra","Rabindranath Tagore","Sarojini Naidu","Gandhi"],1],
+["Ratio 15:25 in simplest form:",["2:3","3:5","5:7","1:2"],1],
+["A rectangle is 8 m by 5 m. Its area is:",["26 m²","40 m²","13 m²","35 m²"],1],
+["Which is the smallest prime number?",["0","1","2","3"],2],
+["Water boils at (at sea level):",["90°C","100°C","110°C","120°C"],1],
+["In a code, A=1, B=2 ... What is the value of 'DAD'?",["9","8","7","10"],0],
+["Which of these is a programming language?",["Python","Chrome","Windows","Excel"],0],
+["If 5 pens cost ₹50, 8 pens cost:",["₹70","₹80","₹90","₹100"],1],
+["Which direction does the sun rise?",["West","North","East","South"],2]
+];
+var $=function(i){return document.getElementById(i)};
+var student={},qs=[],ans=[],cur=0,N=20;
+async function getCount(){try{var db=await claude.use("db");if(db){var s=await db.collection("config").doc("exam").get();if(s.exists){var c=parseInt(s.data().count,10);if(c>=1&&c<=30)N=c}}}catch(e){}return N}
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function show(id){["reg","exam","end","admin"].forEach(function(s){$(s).classList.toggle("hide",s!==id)});window.scrollTo(0,0)}
+
+$("start").onclick=async function(){
+  var f={name:$("name").value.trim(),email:$("email").value.trim(),college:$("college").value.trim(),dept:$("dept").value.trim(),year:$("year").value,income:$("income").value.trim()};
+  var e={};
+  if(f.name.length<2)e.name="Enter your full name.";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email))e.email="Enter a valid email ID.";
+  if(!f.college)e.college="Enter your college name.";
+  if(!f.dept)e.dept="Enter your department.";
+  if(!f.year)e.year="Select your year.";
+  if(f.income===""||Number(f.income)<0)e.income="Enter annual income as a number.";
+  ["name","email","college","dept","year","income"].forEach(function(k){$("e-"+k).textContent=e[k]||""});
+  if(Object.keys(e).length)return;
+  student=f;
+  await getCount();
+  qs=shuffle(BANK.map(function(q,i){return{id:i,q:q[0],o:q[1],a:q[2]}})).slice(0,N);
+  ans=new Array(N).fill(-1);cur=0;
+  $("who").textContent=f.name;
+  show("exam");render();
+};
+
+function render(){
+  var q=qs[cur];
+  $("count").textContent="Question "+(cur+1)+" of "+N;
+  $("fill").style.width=((cur+1)/N*100)+"%";
+  $("qtext").textContent=q.q;
+  $("opts").innerHTML="";
+  q.o.forEach(function(t,i){
+    var b=document.createElement("button");
+    b.className="opt"+(ans[cur]===i?" sel":"");
+    var l=document.createElement("b");l.textContent=String.fromCharCode(65+i)+".";
+    b.appendChild(l);b.appendChild(document.createTextNode(t));
+    b.onclick=function(){ans[cur]=i;$("e-exam").textContent="";render()};
+    $("opts").appendChild(b);
+  });
+  $("dots").innerHTML="";
+  qs.forEach(function(_,i){
+    var d=document.createElement("span");d.textContent=i+1;
+    d.className=(ans[i]>=0?"done ":"")+(i===cur?"cur":"");
+    d.onclick=function(){cur=i;render()};
+    $("dots").appendChild(d);
+  });
+  $("prev").disabled=cur===0;
+  $("next").textContent=cur===N-1?"Submit exam":"Next";
+}
+$("prev").onclick=function(){if(cur>0){cur--;render()}};
+$("next").onclick=function(){
+  if(ans[cur]<0){$("e-exam").textContent="Select an answer to continue.";return}
+  $("e-exam").textContent="";
+  if(cur<N-1){cur++;render();return}
+  var left=ans.filter(function(a){return a<0}).length;
+  if(left){$("e-exam").textContent=left+" question(s) unanswered. Use the numbered boxes to go back.";return}
+  finish();
+};
+
+async function finish(){
+  var s=0;qs.forEach(function(q,i){if(ans[i]===q.a)s++});
+  $("endname").textContent=student.name;
+  $("saved").textContent="Submitting your responses…";
+  var rows=[["Name",student.name],["Email",student.email],["College",student.college],["Department / year",student.dept+" · "+student.year],["Father's annual income","₹ "+Number(student.income).toLocaleString("en-IN")]];
+  var dl=$("summary");dl.innerHTML="";
+  rows.forEach(function(r){var a=document.createElement("dt"),b=document.createElement("dd");a.textContent=r[0];b.textContent=r[1];dl.appendChild(a);dl.appendChild(b)});
+  show("end");
+  try{
+    var db=await claude.use("db"),user=await claude.use("user");
+    if(!db||!user)throw 0;
+    var id=await user.id();
+    await db.collection("results").doc(id).set({name:student.name,email:student.email,college:student.college,dept:student.dept,year:student.year,income:Number(student.income),score:s,total:N,at:Date.now()});
+    $("saved").textContent="Your responses have been submitted. Results will be shared by the administrator.";
+  }catch(e){$("saved").textContent="We couldn't submit your responses automatically. Please inform your invigilator."}
+}
+
+var adminRows=[];
+function cell(tr,t){var td=document.createElement("td");td.textContent=t;tr.appendChild(td)}
+function drawAdmin(){
+  var r=adminRows.slice().sort(function(a,b){return b.score-a.score});
+  var tb=$("rows");tb.innerHTML="";
+  r.forEach(function(x){var tr=document.createElement("tr");cell(tr,x.name);cell(tr,x.email);cell(tr,x.college);cell(tr,x.dept+" · "+x.year);cell(tr,Number(x.income).toLocaleString("en-IN"));cell(tr,x.score+" / "+x.total);cell(tr,new Date(x.at).toLocaleString());tb.appendChild(tr)});
+  var avg=r.length?(r.reduce(function(a,x){return a+x.score},0)/r.length).toFixed(1):"–";
+  var st=$("stats");st.innerHTML="";
+  [["Submissions",r.length],["Average score",avg],["Top score",r.length?r[0].score:"–"]].forEach(function(p){var d=document.createElement("div"),b=document.createElement("b");b.textContent=p[1];d.appendChild(b);d.appendChild(document.createTextNode(p[0]));st.appendChild(d)});
+}
+async function initAdmin(){
+  show("admin");
+  var user=await claude.use("user"),db=await claude.use("db");
+  var ok=false;try{ok=user&&await user.canEdit()}catch(e){}
+  if(!db||!ok){$("adminMsg").textContent="Admin access only. Open this page while signed in to the owner or editor account.";return}
+  $("adminMsg").textContent="Results update live as students submit.";
+  $("adminBody").classList.remove("hide");
+  $("qcount").value=await getCount();
+  $("saveCount").onclick=async function(){
+    var c=parseInt($("qcount").value,10);
+    if(!(c>=1&&c<=30)){$("adminMsg").textContent="Enter a number from 1 to 30.";return}
+    try{await db.collection("config").doc("exam").set({count:c});N=c;$("adminMsg").textContent="Saved. New exams will have "+c+" questions."}catch(e){$("adminMsg").textContent="Could not save the setting."}
+  };
+  $("csv").onclick=async function(){
+    var dl=await claude.use("downloads");if(!dl){$("adminMsg").textContent="Export isn't available here.";return}
+    var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
+    var lines=["Name,Email,College,Department,Year,Father income,Score,Total,Submitted"].concat(adminRows.map(function(x){return [x.name,x.email,x.college,x.dept,x.year,x.income,x.score,x.total,new Date(x.at).toISOString()].map(q).join(",")}));
+    try{await dl.save({filename:"exam-results.csv",data:lines.join("\n")})}catch(e){}
+  };
+  db.collection("results").onSnapshot(function(s){adminRows=s.docs.map(function(d){return d.data()});drawAdmin()},function(){$("adminMsg").textContent="Could not load results."});
+}
+function route(){if(location.hash==="#admin")initAdmin()}
+window.addEventListener("hashchange",function(){location.reload()});
+route();
+</script>
+</body>
+</html>
