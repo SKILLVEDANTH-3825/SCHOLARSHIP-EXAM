@@ -141,7 +141,7 @@ var BANK=[
 ];
 var $=function(i){return document.getElementById(i)};
 // ===== SETTINGS (edit these two lines) =====
-var SHEET_URL="https://script.google.com/macros/s/AKfycbyt443gDgK0K_DK9UonWwGcwvjbc7hmFxkFER4y3Y6aODDyj2SpXNq-N2bhjpqEiNpYkQ/exec"; // Google Apps Script web app URL (ends with /exec)
+var SHEET_URL="https://script.google.com/macros/s/AKfycbwWwYe-hEMdmvqnVMJvARLIssw_uMLmgfWm86awizn3bKM_dzfh1beqcI3zpa3JIEGa/exec"; // Google Apps Script web app URL (ends with /exec)
 var CHECK_DOMAIN=true;   // true: accept email domains listed below (email is valid if domain matches OR name/surname matches)
 var ALLOWED_DOMAINS=["gmail.com","outlook.com","hotmail.com","yahoo.com","yahoo.co.in","rediffmail.com","icloud.com",".edu.in",".ac.in",".edu"]; // add your college domain; an entry starting with "." matches any domain ending with it; use [] to accept any valid domain
 var CHECK_NAME=true;     // true: an email ID is also accepted if it contains a part of the student's name (for example the surname)
@@ -213,7 +213,7 @@ $("start").onclick=async function(){
   try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"user"},audio:false})}
   catch(x){stream=null;return fail("agree","Camera access is required. Allow the camera in your browser and try again.")}
   var r;
-  try{r=await jsonp("action=start&email="+enc(f.email)+"&name="+enc(f.name)+"&income="+enc(f.income))}
+  try{r=await jsonp("action=start&email="+enc(f.email)+"&name="+enc(f.name)+"&college="+enc(f.college)+"&dept="+enc(f.dept)+"&year="+enc(f.year)+"&income="+enc(f.income)+"&pname="+enc(f.pname)+"&pphone="+enc(f.pphone))}
   catch(x){stopCam();return fail("agree","Could not reach the server. Check your internet connection and try again.")}
   if(r&&r.status==="ineligible"){try{localStorage.setItem("examUsed:"+f.email,"1")}catch(x){}return notEligible()}
   if(r&&r.status==="used"){stopCam();return fail("email","This email ID has already been used to attend the exam.")}
